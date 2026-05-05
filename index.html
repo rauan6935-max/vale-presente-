@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arrazus Beauty</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:linear-gradient(to bottom,#F8EEF2,#FDF8F6);
+font-family:'Montserrat', sans-serif;
+overflow-y:auto;
+overflow-x:hidden;
+}
+
+/* PAGINA 1 */
+
+#pagina1{
+position:fixed;
+inset:0;
+background:linear-gradient(to bottom,#F8EEF2,#FDF8F6);
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+align-items:center;
+padding:40px 20px;
+z-index:10;
+transition:1s;
+}
+
+.topo{
+text-align:center;
+margin-top:10px;
+}
+
+.logo{
+font-size:34px;
+letter-spacing:10px;
+color:#8A6A57;
+font-weight:300;
+}
+
+.sub{
+font-size:12px;
+letter-spacing:4px;
+color:#8A6A57;
+margin-top:5px;
+}
+
+.meio{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+flex:1;
+}
+
+.descubra{
+font-size:34px;
+color:#8A6A57;
+margin-bottom:20px;
+font-weight:300;
+}
+
+#laco{
+width:260px;
+cursor:pointer;
+transition:0.8s;
+filter:drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+}
+
+.baixo{
+text-align:center;
+margin-bottom:20px;
+}
+
+.voce{
+font-size:28px;
+color:#8A6A57;
+font-weight:300;
+}
+
+.mae{
+font-size:48px;
+letter-spacing:4px;
+color:#B3874F;
+font-weight:300;
+margin-top:5px;
+}
+
+/* PAGINA 2 */
+
+.container{
+width:100%;
+max-width:420px;
+margin:40px auto;
+background:#fff;
+padding:30px 25px;
+border-radius:30px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+display:flex;
+flex-direction:column;
+}
+
+.titulo{
+font-size:38px;
+letter-spacing:6px;
+color:#8A6A57;
+text-align:center;
+font-weight:300;
+white-space:nowrap;
+}
+
+.for{
+font-size:26px;
+color:#B3874F;
+text-align:center;
+margin-top:5px;
+font-weight:300;
+}
+
+.frase{
+text-align:center;
+font-size:15px;
+color:#8A6A57;
+line-height:1.6;
+margin-top:15px;
+margin-bottom:25px;
+}
+
+.label{
+font-size:13px;
+letter-spacing:2px;
+color:#8A6A57;
+margin-bottom:10px;
+}
+
+.dropdown{
+background:#FFF7F5;
+border-radius:20px;
+padding:16px;
+cursor:pointer;
+}
+
+.dropdown-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:#8A6A57;
+font-size:15px;
+}
+
+.arrow{
+transition:0.3s;
+}
+
+.dropdown.active .arrow{
+transform:rotate(180deg);
+}
+
+.dropdown-content{
+max-height:0;
+overflow:hidden;
+transition:max-height 0.5s ease;
+}
+
+.dropdown.active .dropdown-content{
+max-height:300px;
+overflow-y:auto;
+margin-top:15px;
+padding-right:5px;
+}
+
+.procedure{
+padding:8px;
+border-radius:10px;
+margin-bottom:5px;
+background:white;
+color:#8A6A57;
+transition:0.3s;
+font-size:12px;
+}
+
+.procedure.selected{
+background:#D6B48A;
+color:white;
+}
+
+.validade{
+margin-top:20px;
+font-size:14px;
+color:#8A6A57;
+border-bottom:1px solid #D6B48A;
+padding-bottom:10px;
+}
+
+.button{
+margin-top:30px;
+padding:18px;
+border:none;
+border-radius:20px;
+background:#C89B62;
+color:white;
+font-size:15px;
+cursor:pointer;
+font-weight:300;
+}
+
+.button:hover{
+background:#B3874F;
+}
+
+.selected-box{
+margin-top:15px;
+font-size:14px;
+color:#8A6A57;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- PAGINA 1 -->
+
+<div id="pagina1">
+
+<div class="topo">
+<div class="logo">ARRAZUS</div>
+<div class="sub">STUDIO BEAUTY</div>
+</div>
+
+<div class="meio">
+
+<div class="descubra">
+Toque e descubra
+</div>
+
+<img id="laco" src="laco.png">
+
+</div>
+
+<div class="baixo">
+
+<div class="voce">
+VOCÊ É UMA
+</div>
+
+<div class="mae">
+MÃE DE OURO
+</div>
+
+</div>
+
+</div>
+
+<!-- PAGINA 2 -->
+
+<div class="container">
+
+<div class="titulo">
+VALE PRESENTE
+</div>
+
+<div class="for">
+PARA VOCÊ
+</div>
+
+<div class="frase">
+Você acaba de receber um voucher para cuidar da sua beleza no Studio Arrazus.
+</div>
+
+<div class="label">
+PROCEDIMENTOS
+</div>
+
+<div class="dropdown" id="dropdown">
+
+<div class="dropdown-header">
+<span id="selectedText">Clique e selecione</span>
+<span class="arrow">⌄</span>
+</div>
+
+<div class="dropdown-content">
+
+<div class="procedure">Desconstrução de unhas do pé</div>
+<div class="procedure">Manicure</div>
+<div class="procedure">Pedicure</div>
+<div class="procedure">Esmaltação em gel</div>
+<div class="procedure">Plástica nos pés</div>
+<div class="procedure">Spa nos pés</div>
+<div class="procedure">Depilação</div>
+<div class="procedure">Cílios sem manutenção</div>
+<div class="procedure">Cílios com manutenção</div>
+<div class="procedure">Design de sobrancelhas</div>
+<div class="procedure">Designer de sobrancelhas</div>
+<div class="procedure">Micropigmentação de sobrancelha</div>
+<div class="procedure">Limpeza de pele</div>
+<div class="procedure">Microagulhamento</div>
+<div class="procedure">Micropigmentação labial</div>
+<div class="procedure">Fios de colágeno</div>
+<div class="procedure">BB Glow pele de porcelana</div>
+<div class="procedure">Hidragloss lips</div>
+<div class="procedure">Escova no cabelo</div>
+<div class="procedure">Progressiva de cabelo</div>
+<div class="procedure">Corte de cabelo</div>
+<div class="procedure">Tintura de cabelo</div>
+<div class="procedure">Mechas</div>
+<div class="procedure">Botox capilar</div>
+<div class="procedure">Tratamento capilar</div>
+<div class="procedure">Reconstrução capilar</div>
+<div class="procedure">Hidratação capilar</div>
+<div class="procedure">Alongamento de unhas</div>
+<div class="procedure">Banho de gel</div>
+
+</div>
+</div>
+
+<div class="validade">
+Válido até: 09/05/2026
+</div>
+
+<div class="selected-box" id="selectedBox">
+Nenhum procedimento selecionado
+</div>
+
+<button class="button" id="whatsappBtn">
+CLIQUE AQUI PARA AGENDAR
+</button>
+
+</div>
+
+<script>
+
+const pagina1 = document.getElementById('pagina1');
+const laco = document.getElementById('laco');
+
+laco.addEventListener('click', function(){
+
+laco.style.transform = 'scale(1.2) rotate(8deg)';
+laco.style.opacity = '0';
+
+setTimeout(()=>{
+
+pagina1.style.opacity = '0';
+pagina1.style.pointerEvents = 'none';
+pagina1.style.display = 'none';
+
+document.querySelector('.container').scrollIntoView({
+behavior:'smooth'
+});
+
+},700);
+
+});
+
+const dropdown = document.getElementById('dropdown');
+
+dropdown.addEventListener('click', function(e){
+
+if(!e.target.classList.contains('procedure')){
+dropdown.classList.toggle('active');
+}
+
+});
+
+const procedures = document.querySelectorAll('.procedure');
+
+const selectedText = document.getElementById('selectedText');
+
+const selectedBox = document.getElementById('selectedBox');
+
+let selectedProcedures = [];
+
+procedures.forEach(item => {
+
+item.addEventListener('click', function(e){
+
+e.stopPropagation();
+
+this.classList.toggle('selected');
+
+const procedureName = this.innerText;
+
+if(selectedProcedures.includes(procedureName)){
+
+selectedProcedures = selectedProcedures.filter(p => p !== procedureName);
+
+}else{
+
+selectedProcedures.push(procedureName);
+
+}
+
+selectedText.innerText = selectedProcedures.length > 0
+? selectedProcedures.join(', ')
+: 'Clique e selecione';
+
+selectedBox.innerText = selectedProcedures.length > 0
+? 'Selecionados: ' + selectedProcedures.join(', ')
+: 'Nenhum procedimento selecionado';
+
+});
+
+});
+
+const whatsappBtn = document.getElementById('whatsappBtn');
+
+whatsappBtn.addEventListener('click', function(){
+
+if(selectedProcedures.length === 0){
+
+alert('Selecione um procedimento primeiro!');
+return;
+
+}
+
+const numero = '5549991490120';
+
+const mensagem =
+`Olá! Tenho interesse nos procedimentos: ${selectedProcedures.join(', ')}`;
+
+const url =
+`https://wa.me/${5549991490120}?text=${encodeURIComponent(mensagem)}`;
+
+window.open(url, '_blank');
+
+});
+
+</script>
+
+</body>
+</html>
